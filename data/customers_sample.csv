@@ -1,0 +1,5 @@
+customer_id,email,signup_date,loyalty_points
+C01,alice@example.com,2026-01-10,250
+C02,bob@example.com,2026-02-15,100
+C03,,2026-03-20,50
+C04,carol@example.com,2026-04-01,-10

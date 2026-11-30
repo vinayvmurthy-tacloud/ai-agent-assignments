@@ -1,0 +1,32 @@
+Ran skill `dq-check`
+Completed with input: {
+  "skill": "dq-check",
+  "args": "c:\\Users\\vinay.vmurthy\\Documents\\ai-agent-assignments\\data\\orders_sample.csv"
+}
+
+Read 
+Completed with input: {
+  "file_path": "c:\\Users\\vinay.vmurthy\\Documents\\ai-agent-assignments\\data\\orders_sample.csv"
+}
+
+# Data Quality Report: `orders_sample.csv`
+
+**Schema:** `order_id, customer_id, order_date, amount, status` (5 columns)
+**Row count:** 6 data rows (excluding header)
+
+| Check Name | Status | Affected Rows | Details |
+|---|---|---|---|
+| Null / missing in key columns | FAIL | 1 (file line 5) | `customer_id` is empty for order 103. |
+| Duplicate primary key (`order_id`) | FAIL | 2 (file lines 3–4) | `order_id` 102 appears twice, and the two rows are identical (full-row duplicate). |
+| Negative / out-of-range numeric (`amount`) | FAIL | 1 (file line 6) | Order 104 has `amount = -15.00`. It is marked `COMPLETED`, so it may be a refund or a data-entry error. |
+| Invalid date format (`order_date`) | FAIL | 1 (file line 7) | Order 105 has `order_date = "invalid-date"`, which is not a valid ISO `YYYY-MM-DD` date. |
+| Null in `order_id`, `order_date`, `amount`, `status` | PASS | 0 | No empty values in these columns. |
+| Date range sanity | PASS | 0 | The 5 valid dates fall between 2026-11-01 and 2026-11-03. None are in the future. |
+
+**Overall:** 4 of 6 checks fail. Only orders 101 (line 2) and 102 (lines 3–4, counted once) are clean aside from the duplicate. Every other row has at least one issue.
+
+## Top 3 Recommended Fixes
+
+1. **Deduplicate on `order_id`.** Drop the repeated row for order 102, then add a uniqueness constraint or check on `order_id` at ingestion so it can't recur.
+2. **Validate and quarantine bad values at load time.** Reject or route to an error table any row with a non-parseable `order_date` (order 105) or a negative `amount` (order 104). If negatives are legitimate refunds, model them explicitly, for example with a `transaction_type` column, instead of using sign.
+3. **Enforce `customer_id` as NOT NULL.** Backfill order 103 from the source system, or flag it as an orphan order. Add a not-null check plus a foreign-key check against the customers table.
