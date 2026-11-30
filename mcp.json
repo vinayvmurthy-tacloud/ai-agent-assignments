@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "databricks-sql": {
+      "type": "http",
+      "url": "https://dbc-aa62b531-b8a5.cloud.databricks.com/ai-gateway/mcp-services/system.ai.dbsql",
+      "headers": {
+        "Authorization": "Bearer ${env:DATABRICKS_TOKEN}"
+      }
+    }
+  }
+}
