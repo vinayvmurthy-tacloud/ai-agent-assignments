@@ -8,7 +8,7 @@
 ## 🔑 Environment Setup
 ```powershell
 $env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
-$env:DATABRICKS_TOKEN="dapi7d5cbc561456ee46c79c5e1145642a15"
+$env:DATABRICKS_TOKEN="<your-token-here>"
 $env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
 ```
 

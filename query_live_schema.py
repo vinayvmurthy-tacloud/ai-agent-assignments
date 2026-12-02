@@ -10,8 +10,8 @@ logger = logging.getLogger(__name__)
 
 # Set up environment
 host = os.getenv("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
-token = os.getenv("DATABRICKS_TOKEN", "dapi7d5cbc561456ee46c79c5e1145642a15")
-genie_space_id = os.getenv("GENIE_SPACE_ID", "01f1ed1533f31f2cba387c2101fd7469")
+token = os.getenv("DATABRICKS_TOKEN")
+genie_space_id = os.getenv("GENIE_SPACE_ID")
 
 logger.info(f"Connecting to Databricks at {host}")
 logger.info(f"Genie Space ID: {genie_space_id}")

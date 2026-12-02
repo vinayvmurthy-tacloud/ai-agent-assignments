@@ -139,21 +139,21 @@ python dq_check_payment_live.py
 **Bash/Linux/Mac:**
 ```bash
 export DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
-export DATABRICKS_TOKEN="dapi7d5cbc561456ee46c79c5e1145642a15"
+export DATABRICKS_TOKEN="<your-token-here>"
 export GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
 ```
 
 **PowerShell:**
 ```powershell
 $env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
-$env:DATABRICKS_TOKEN="dapi7d5cbc561456ee46c79c5e1145642a15"
+$env:DATABRICKS_TOKEN="<your-token-here>"
 $env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
 ```
 
 **Windows CMD:**
 ```cmd
 set DATABRICKS_HOST=https://dbc-aa62b531-b8a5.cloud.databricks.com
-set DATABRICKS_TOKEN=dapi7d5cbc561456ee46c79c5e1145642a15
+set DATABRICKS_TOKEN=<your-token-here>
 set GENIE_SPACE_ID=01f1ed1533f31f2cba387c2101fd7469
 ```
 
@@ -272,7 +272,7 @@ from databricks.sql import connect
 conn = connect(
     server_hostname="dbc-aa62b531-b8a5.cloud.databricks.com",
     http_path="/sql/1.0/warehouses/c603478c5b903f36",
-    auth_token="dapi7d5cbc561456ee46c79c5e1145642a15"
+    auth_token=os.getenv("DATABRICKS_TOKEN")
 )
 
 cursor = conn.cursor()

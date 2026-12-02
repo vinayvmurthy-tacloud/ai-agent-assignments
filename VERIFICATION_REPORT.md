@@ -139,7 +139,7 @@ Row 5: transactionID=1003103, customerID=2000075, product=Pearly Pies,
 ### Environment Variables Set
 ```
 ✅ DATABRICKS_HOST = https://dbc-aa62b531-b8a5.cloud.databricks.com
-✅ DATABRICKS_TOKEN = dapi7d5cbc561456ee46c79c5e1145642a15
+✅ DATABRICKS_TOKEN = <token-set>
 ✅ GENIE_SPACE_ID = 01f1ed1533f31f2cba387c2101fd7469
 ```
 

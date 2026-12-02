@@ -9,7 +9,7 @@ Successfully connected to Databricks workspace and performed comprehensive **liv
 
 ### Connection Verified ✅
 - **Host:** `dbc-aa62b531-b8a5.cloud.databricks.com`
-- **User:** `vinay.vmurthy@tigeranalytics.com`
+### - **User:** `vinay.vmurthy@tigeranalytics.com`
 - **Auth:** Token-based (DATABRICKS_TOKEN)
 - **SDK:** databricks-sdk 0.171.0
 - **Warehouse:** Serverless Starter Warehouse (ID: c603478c5b903f36)
@@ -186,14 +186,14 @@ Set these environment variables before running scripts:
 
 ```bash
 export DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
-export DATABRICKS_TOKEN="dapi7d5cbc561456ee46c79c5e1145642a15"
+export DATABRICKS_TOKEN="<your-token-here>"
 export GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
 ```
 
 **PowerShell:**
 ```powershell
 $env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
-$env:DATABRICKS_TOKEN="dapi7d5cbc561456ee46c79c5e1145642a15"
+$env:DATABRICKS_TOKEN="<your-token-here>"
 $env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
 ```
 

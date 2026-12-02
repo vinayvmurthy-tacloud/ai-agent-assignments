@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 # Environment
 host = os.getenv("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
-token = os.getenv("DATABRICKS_TOKEN", "dapi7d5cbc561456ee46c79c5e1145642a15")
+token = os.getenv("DATABRICKS_TOKEN")
 
 def check_live_payment_schema():
     """Check live schema of payment/transaction tables in workspace."""
