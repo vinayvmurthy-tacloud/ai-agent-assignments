@@ -78,7 +78,7 @@ def dq_check_payment_records() -> int:
     """
     
     # Get credentials from environment
-    host = os.environ.get("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
+    host = os.environ.get("DATABRICKS_HOST")
     token = os.environ.get("DATABRICKS_TOKEN")
     
     if not token:

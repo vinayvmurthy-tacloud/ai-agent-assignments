@@ -8,9 +8,15 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 # Databricks workspace connection details
-DATABRICKS_HOST = "https://dbc-aa62b531-b8a5.cloud.databricks.com"
+DATABRICKS_HOST = os.environ.get("DATABRICKS_HOST")
 # Token should be set in DATABRICKS_TOKEN environment variable
 DATABRICKS_TOKEN = os.environ.get("DATABRICKS_TOKEN")
+
+if not DATABRICKS_HOST:
+    raise ValueError(
+        "DATABRICKS_HOST environment variable not set. "
+        "Please set it with your workspace host URL."
+    )
 
 if not DATABRICKS_TOKEN:
     raise ValueError(

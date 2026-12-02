@@ -53,8 +53,14 @@ def dq_check_payment_records():
         
         # Query the table using SQL connector
         logger.info(f"Querying table using warehouse {warehouse_id}...")
+        
+        # Get host from environment
+        host = os.getenv("DATABRICKS_HOST")
+        if not host:
+            raise ValueError("DATABRICKS_HOST environment variable not set")
+        
         with connect(
-            host="https://dbc-aa62b531-b8a5.cloud.databricks.com",
+            host=host,
             warehouse_id=warehouse_id,
         ) as conn:
             cursor = conn.cursor()

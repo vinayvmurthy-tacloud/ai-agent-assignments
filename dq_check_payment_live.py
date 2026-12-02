@@ -10,7 +10,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Environment
-host = os.getenv("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
+host = os.getenv("DATABRICKS_HOST")
 token = os.getenv("DATABRICKS_TOKEN")
 
 def check_live_payment_schema():
@@ -26,7 +26,7 @@ def check_live_payment_schema():
         logger.info(f"✓ Connected as: {user.user_name}\n")
         
         # Test connection with SQL using the actual warehouse ID
-        warehouse_id = "c603478c5b903f36"  # Serverless Starter Warehouse
+        warehouse_id = os.getenv("DATABRICKS_WAREHOUSE_ID")
         http_path = f"/sql/1.0/warehouses/{warehouse_id}"
         
         conn = connect(

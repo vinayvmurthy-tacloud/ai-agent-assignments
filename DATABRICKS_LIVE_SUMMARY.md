@@ -8,11 +8,11 @@
 Successfully connected to Databricks workspace and performed comprehensive **live schema discovery** and **data quality validation** using the MCP server. **No guessing — all data is from actual workspace metadata and queryable records.**
 
 ### Connection Verified ✅
-- **Host:** `dbc-aa62b531-b8a5.cloud.databricks.com`
-### - **User:** `vinay.vmurthy@tigeranalytics.com`
+- **Host:** `<your-workspace-host>`
+- **User:** `<your-username>`
 - **Auth:** Token-based (DATABRICKS_TOKEN)
 - **SDK:** databricks-sdk 0.171.0
-- **Warehouse:** Serverless Starter Warehouse (ID: c603478c5b903f36)
+- **Warehouse:** Serverless SQL Warehouse
 
 ---
 
@@ -111,7 +111,7 @@ transactionID | customerID | franchiseID | dateTime (UTC)             | product 
    
    **Output:** 
    ```
-   ✓ Connected as: vinay.vmurthy@tigeranalytics.com
+   ✓ Connected as: <username>
    ✓ SQL connection established
    ✓ All live schema checks completed successfully
    ✓ Payment record testing ready
@@ -185,16 +185,16 @@ WHERE customerID = ? AND dateTime BETWEEN ? AND ?
 Set these environment variables before running scripts:
 
 ```bash
-export DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
+export DATABRICKS_HOST="<your-workspace-host>"
 export DATABRICKS_TOKEN="<your-token-here>"
-export GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
+export GENIE_SPACE_ID="<your-space-id>"
 ```
 
 **PowerShell:**
 ```powershell
-$env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
+$env:DATABRICKS_HOST="<your-workspace-host>"
 $env:DATABRICKS_TOKEN="<your-token-here>"
-$env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
+$env:GENIE_SPACE_ID="<your-space-id>"
 ```
 
 ---

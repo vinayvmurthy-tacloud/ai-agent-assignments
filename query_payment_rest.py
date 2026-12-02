@@ -14,12 +14,11 @@ logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger(__name__)
 
 VALID_STATUSES = {'pending', 'completed', 'failed', 'cancelled'}
-DB_HOST = "https://dbc-aa62b531-b8a5.cloud.databricks.com"
 
 
-def query_via_rest_api(sql_query: str, warehouse_id: str, token: str) -> list:
+def query_via_rest_api(sql_query: str, warehouse_id: str, token: str, host: str) -> list:
     """Execute SQL query via Databricks REST API."""
-    endpoint = urljoin(DB_HOST, "/api/2.0/sql/statements")
+    endpoint = urljoin(host, "/api/2.0/sql/statements")
     
     payload = {
         "statement": sql_query,
@@ -55,9 +54,9 @@ def query_via_rest_api(sql_query: str, warehouse_id: str, token: str) -> list:
     return result_data["data_array"]
 
 
-def get_warehouses(token: str) -> list:
+def get_warehouses(token: str, host: str) -> list:
     """Get list of SQL warehouses."""
-    endpoint = urljoin(DB_HOST, "/api/2.0/sql/warehouses")
+    endpoint = urljoin(host, "/api/2.0/sql/warehouses")
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json"
@@ -74,12 +73,12 @@ def get_warehouses(token: str) -> list:
     return result.get("warehouses", [])
 
 
-def dq_check_payment_records(token: str):
+def dq_check_payment_records(token: str, host: str):
     """Execute data quality checks on payment_records table."""
     
     try:
         logger.info("Getting SQL warehouses...")
-        warehouses = get_warehouses(token)
+        warehouses = get_warehouses(token, host)
         
         if not warehouses:
             raise ValueError("No SQL warehouses found")
@@ -96,14 +95,14 @@ def dq_check_payment_records(token: str):
                 workspace.record_testing_lab.payment_records
         """
         
-        records_data = query_via_rest_api(sql_query, warehouse_id, token)
+        records_data = query_via_rest_api(sql_query, warehouse_id, token, host)
         
         logger.info(f"Total records: {len(records_data)}")
         
         # For REST API results, we need to know the column names
         # First, let's get the schema
         schema_query = "DESCRIBE TABLE workspace.record_testing_lab.payment_records"
-        schema_data = query_via_rest_api(schema_query, warehouse_id, token)
+        schema_data = query_via_rest_api(schema_query, warehouse_id, token, host)
         
         # Extract column names from schema
         columns = [row[0] for row in schema_data if row]
@@ -172,14 +171,20 @@ if __name__ == "__main__":
     
     # Try to get token from environment
     token = os.environ.get("DATABRICKS_TOKEN")
+    host = os.environ.get("DATABRICKS_HOST")
     
     if not token:
         logger.error("DATABRICKS_TOKEN environment variable not set")
         logger.error("Please set DATABRICKS_TOKEN before running this script")
         sys.exit(1)
     
+    if not host:
+        logger.error("DATABRICKS_HOST environment variable not set")
+        logger.error("Please set DATABRICKS_HOST before running this script")
+        sys.exit(1)
+    
     try:
-        issues = dq_check_payment_records(token)
+        issues = dq_check_payment_records(token, host)
         if issues:
             print(f"\n❌ Found {len(issues)} data quality issues")
             sys.exit(1)

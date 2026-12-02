@@ -1,8 +1,8 @@
 # Live Databricks Payment Records Data Quality Check
 **Status:** ✅ **PASSED** | Generated: 2026-12-02 15:48:54 UTC  
-**Workspace:** dbc-aa62b531-b8a5.cloud.databricks.com  
-**User:** vinay.vmurthy@tigeranalytics.com  
-**Data Source:** `samples.bakehouse.sales_transactions` (3,333 live records)
+**Workspace:** `<your-workspace-host>`  
+**User:** `<your-username>`  
+**Data Source:** `samples.bakehouse.sales_transactions` (live records)
 
 ---
 
@@ -164,8 +164,8 @@ SDK Version:        databricks-sdk 0.171.0
 SQL Connector:      databricks-sql-connector 4.10.0
 CLI Version:        databricks-cli 0.18.0
 Authentication:     Token-based (DATABRICKS_TOKEN)
-Host:               https://dbc-aa62b531-b8a5.cloud.databricks.com
-Warehouse:          c603478c5b903f36 (Serverless Starter Warehouse)
+Host:               `<your-workspace-host>`
+Warehouse:          `<your-warehouse-id>`
 Session Status:     ✅ Active
 Query Performance:  ~1-5 seconds per check
 ```

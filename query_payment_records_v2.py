@@ -5,6 +5,7 @@ Uses Databricks SQL connector with token from CLI config.
 """
 
 import logging
+import os
 import re
 import json
 import subprocess
@@ -50,8 +51,12 @@ def dq_check_payment_records():
         token = get_databricks_token()
         
         if token:
+            host = os.environ.get("DATABRICKS_HOST")
+            if not host:
+                raise ValueError("DATABRICKS_HOST environment variable not set")
+            
             ws = WorkspaceClient(
-                host="https://dbc-aa62b531-b8a5.cloud.databricks.com",
+                host=host,
                 token=token
             )
         else:
@@ -79,8 +84,12 @@ def dq_check_payment_records():
         logger.info(f"Connecting to Databricks SQL endpoint...")
         
         if token:
+            host = os.environ.get("DATABRICKS_HOST")
+            if not host:
+                raise ValueError("DATABRICKS_HOST environment variable not set")
+            
             conn = connect(
-                host="https://dbc-aa62b531-b8a5.cloud.databricks.com",
+                host=host,
                 http_path=f"/sql/1.0/warehouses/{warehouse_id}",
                 auth_type="pat",
                 token=token,

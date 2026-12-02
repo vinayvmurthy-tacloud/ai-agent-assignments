@@ -1,15 +1,15 @@
 # Quick Reference: Databricks Live Payment Records Testing
 
 ## ✅ Connection Status
-- **Host:** `dbc-aa62b531-b8a5.cloud.databricks.com`
-- **User:** `vinay.vmurthy@tigeranalytics.com`
+- **Host:** `<your-workspace-host>`
+- **User:** `<your-username>`
 - **Status:** ✅ **ACTIVE & VERIFIED**
 
 ## 🔑 Environment Setup
 ```powershell
-$env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
+$env:DATABRICKS_HOST="<your-workspace-host>"
 $env:DATABRICKS_TOKEN="<your-token-here>"
-$env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
+$env:GENIE_SPACE_ID="<your-space-id>"
 ```
 
 ## ⭐ Primary Data Table
@@ -135,10 +135,9 @@ FROM samples.bakehouse.sales_transactions;
 ## 📝 Notes
 
 - **SDK:** databricks-sdk 0.171.0
-- **Warehouse:** Serverless Starter (ID: c603478c5b903f36)
+- **Warehouse:** Serverless Starter (ID: set via environment)
 - **Auth:** Token-based (never commit tokens!)
 - **Performance:** Queries complete in 1-5 seconds
-- **Last Verified:** 2026-12-02 15:48:54 UTC
 
 ## 🚨 Important
 

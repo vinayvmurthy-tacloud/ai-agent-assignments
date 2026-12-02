@@ -121,7 +121,7 @@ python dq_check_payment_live.py
 
 **Output:**
 ```
-✓ Connected as: vinay.vmurthy@tigeranalytics.com
+✓ Connected as: <username>
 ✓ SQL connection established
 ✓ 5 Quality Checks Completed
 ✓ Data Quality Score: 100%
@@ -138,23 +138,23 @@ python dq_check_payment_live.py
 
 **Bash/Linux/Mac:**
 ```bash
-export DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
+export DATABRICKS_HOST="<your-workspace-host>"
 export DATABRICKS_TOKEN="<your-token-here>"
-export GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
+export GENIE_SPACE_ID="<your-space-id>"
 ```
 
 **PowerShell:**
 ```powershell
-$env:DATABRICKS_HOST="https://dbc-aa62b531-b8a5.cloud.databricks.com"
+$env:DATABRICKS_HOST="<your-workspace-host>"
 $env:DATABRICKS_TOKEN="<your-token-here>"
-$env:GENIE_SPACE_ID="01f1ed1533f31f2cba387c2101fd7469"
+$env:GENIE_SPACE_ID="<your-space-id>"
 ```
 
 **Windows CMD:**
 ```cmd
-set DATABRICKS_HOST=https://dbc-aa62b531-b8a5.cloud.databricks.com
+set DATABRICKS_HOST=<your-workspace-host>
 set DATABRICKS_TOKEN=<your-token-here>
-set GENIE_SPACE_ID=01f1ed1533f31f2cba387c2101fd7469
+set GENIE_SPACE_ID=<your-space-id>
 ```
 
 ---
@@ -268,10 +268,14 @@ python dq_check_payment_live.py
 ### Example 2: Query Specific Payment Records
 ```python
 from databricks.sql import connect
+import os
+
+host = os.getenv("DATABRICKS_HOST")
+warehouse_id = os.getenv("DATABRICKS_WAREHOUSE_ID")
 
 conn = connect(
-    server_hostname="dbc-aa62b531-b8a5.cloud.databricks.com",
-    http_path="/sql/1.0/warehouses/c603478c5b903f36",
+    server_hostname=host.replace("https://", ""),
+    http_path=f"/sql/1.0/warehouses/{warehouse_id}",
     auth_token=os.getenv("DATABRICKS_TOKEN")
 )
 

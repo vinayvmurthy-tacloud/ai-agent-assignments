@@ -9,7 +9,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Set up environment
-host = os.getenv("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
+host = os.getenv("DATABRICKS_HOST")
 token = os.getenv("DATABRICKS_TOKEN")
 genie_space_id = os.getenv("GENIE_SPACE_ID")
 

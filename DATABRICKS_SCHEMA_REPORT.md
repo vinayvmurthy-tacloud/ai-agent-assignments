@@ -1,8 +1,8 @@
 # Live Databricks Workspace Schema & Columns Report
 **Generated:** 2026-12-02 | **Status:** ✓ Connected & Verified  
-**Workspace:** dbc-aa62b531-b8a5.cloud.databricks.com  
-**User:** vinay.vmurthy@tigeranal.com  
-**Genie Space ID:** 01f1ed1533f31f2cba387c2101fd7469
+**Workspace:** `<your-workspace-host>`  
+**User:** `<your-username>`  
+**Genie Space ID:** `<your-space-id>`
 
 ---
 
@@ -124,7 +124,7 @@ Connected to Databricks workspace and queried live catalog/schema/table metadata
 **Connector:** databricks-sql-connector 4.10.0  
 **CLI:** databricks-cli 0.18.0  
 **Authentication:** Token-based (DATABRICKS_TOKEN set)  
-**Host:** https://dbc-aa62b531-b8a5.cloud.databricks.com  
+**Host:** `<your-workspace-host>`
 
 ---
 

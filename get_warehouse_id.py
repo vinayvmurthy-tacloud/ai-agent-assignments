@@ -8,7 +8,7 @@ from databricks.sdk import WorkspaceClient
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-host = os.getenv("DATABRICKS_HOST", "https://dbc-aa62b531-b8a5.cloud.databricks.com")
+host = os.getenv("DATABRICKS_HOST")
 token = os.getenv("DATABRICKS_TOKEN")
 
 try:

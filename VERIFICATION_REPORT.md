@@ -10,12 +10,12 @@
 
 | Component | Status | Details |
 |-----------|--------|---------|
-| **Host Connectivity** | ✅ PASS | dbc-aa62b531-b8a5.cloud.databricks.com reachable |
+| **Host Connectivity** | ✅ PASS | Workspace host reachable |
 | **Authentication** | ✅ PASS | Token-based auth successful |
-| **User Verification** | ✅ PASS | vinay.vmurthy@tigeranalytics.com authenticated |
+| **User Verification** | ✅ PASS | User authenticated |
 | **SDK Integration** | ✅ PASS | databricks-sdk 0.171.0 operational |
 | **SQL Connector** | ✅ PASS | databricks-sql-connector 4.10.0 connected |
-| **Warehouse Access** | ✅ PASS | Serverless Starter Warehouse (ID: c603478c5b903f36) |
+| **Warehouse Access** | ✅ PASS | SQL Warehouse accessible |
 
 ---
 
@@ -138,9 +138,9 @@ Row 5: transactionID=1003103, customerID=2000075, product=Pearly Pies,
 
 ### Environment Variables Set
 ```
-✅ DATABRICKS_HOST = https://dbc-aa62b531-b8a5.cloud.databricks.com
+✅ DATABRICKS_HOST = <workspace-host>
 ✅ DATABRICKS_TOKEN = <token-set>
-✅ GENIE_SPACE_ID = 01f1ed1533f31f2cba387c2101fd7469
+✅ GENIE_SPACE_ID = <space-id-set>
 ```
 
 ### Python Packages Verified
@@ -149,10 +149,10 @@ Row 5: transactionID=1003103, customerID=2000075, product=Pearly Pies,
 - ✅ databricks-cli 0.18.0
 
 ### SQL Warehouse Verified
-- ✅ Warehouse ID: c603478c5b903f36
-- ✅ Name: Serverless Starter Warehouse
+- ✅ Warehouse ID: `<warehouse-id>`
+- ✅ Name: SQL Warehouse
 - ✅ State: Ready
-- ✅ HTTP Path: `/sql/1.0/warehouses/c603478c5b903f36`
+- ✅ HTTP Path: `/sql/1.0/warehouses/<warehouse-id>`
 
 ---
 
